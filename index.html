@@ -1,734 +1,314 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Calculate Terms in a Sequence</title>
-<meta name="description" content="Compute the first three terms of a sequence from its rule. Created by Mr. McLean Math." />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculate Terms in a Sequence — Mr. McLean Math</title>
 <style>
-  :root{
-    --bg:#0b1020;
-    --panel:#111936;
-    --ink:#e8ecff;
-    --muted:#9fb0ff;
-    --accent:#6ea8ff;
-    --good:#34d399;
-    --bad:#f87171;
-    --warn:#fbbf24;
-    --live:#c084fc;
-    --border:#1e2b55;
-  }
-  *{box-sizing:border-box}
-  html,body{height:100%}
-  body{
-    margin:0; background:var(--bg); color:var(--ink);
-    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
-    line-height:1.5;
-  }
-  .wrap{max-width:1100px; margin:0 auto; padding:28px 16px;}
-
-  h1{font-size:2.2rem; margin:0 0 6px; letter-spacing:.2px}
-  .subtitle{margin:0 0 18px; color:var(--muted); font-size:1rem}
-
-  .row{display:flex; flex-wrap:wrap; gap:12px; align-items:center}
-  .col{display:flex; flex-direction:column; gap:8px}
-  .card{
-    background:var(--panel);
-    border-radius:18px;
-    padding:16px;
-    box-shadow: 0 10px 30px rgba(0,0,0,.35);
-  }
-  .controls{display:grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap:12px}
-  .group{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
-  .label{font-weight:600; color:var(--muted); font-size:1rem}
-  .seg{display:flex; background:#0d142b; padding:6px; border-radius:14px; gap:6px; flex-wrap:wrap}
-  .seg button{
-    border:0; padding:10px 12px; border-radius:10px; font-weight:700;
-    background:transparent; color:var(--ink); cursor:pointer; font-size:1rem;
-  }
-  .seg button[aria-pressed="true"]{background:var(--accent); color:#071128}
-
-  .toggle{
-    display:inline-flex; align-items:center; gap:8px; background:#0d142b; padding:6px 8px; border-radius:12px;
-    border:1px solid #17224e;
-  }
-  .toggle select, .toggle input{
-    background:transparent; color:var(--ink); border:0; font-size:1rem; outline:none;
-  }
-
-  .big{ font-size:1.2rem; letter-spacing:.2px }
-  .promptLine{ font-size:1.25rem; }
-  .promptRule{ font-weight:800; font-size:1.35rem; }
-  .indices{ color:var(--muted); margin-top:2px; }
-
-  .inputs{ display:flex; gap:10px; flex-wrap:wrap; margin-top:8px }
-  input.term{
-    width:140px; max-width:100%;
-    font-size:1.6rem; padding:12px 14px; text-align:center; font-weight:800;
-    border-radius:14px; border:2px solid var(--border); background:#0b122a; color:#e8ecff;
-    outline:none;
-  }
-  input.term:focus{border-color:var(--accent)}
-
-  .btn{
-    border:0; padding:12px 16px; border-radius:14px; font-weight:800; cursor:pointer;
-    font-size:1.1rem; background:var(--accent); color:#071128;
-  }
-  .btn.secondary{background:#182249; color:#e8ecff}
-  .btn.ghost{background:transparent; border:2px solid #273366; color:#e8ecff}
-  .btn.warn{background:var(--warn); color:#111}
-
-  .feedback{font-size:1.15rem; min-height:1.6em}
-  .ok{color:var(--good)} .no{color:var(--bad)} .warnTxt{color:var(--warn)}
-  .score{font-weight:800; letter-spacing:.3px}
-  .live{color:var(--live)}
-  .flex-between{display:flex; justify-content:space-between; align-items:center; gap:12px}
-  .stack{display:flex; flex-direction:column; gap:12px}
-  .mt{margin-top:16px}
-  .mt2{margin-top:24px}
-
-  .badlist{border-top:1px dashed #2a366f; margin-top:10px; padding-top:10px}
-  details summary{cursor:pointer}
-
-  /* Worksheet */
-  .sheet{ background:var(--panel); border-radius:18px; padding:18px; }
-  .sheet h2{margin:0 0 6px}
-  .sheet .small{color:var(--muted)}
-  table{width:100%; border-collapse:collapse; font-size:1.15rem}
-  th, td{border-bottom:1px solid #1c2650; padding:10px 8px; text-align:left; vertical-align:top}
-  .wsQ{
-    font-size:1.6rem; font-weight:800; line-height:1.35; letter-spacing:.2px; word-break:break-word;
-  }
-  .wsA{font-size:1.1rem;}
-  .hide{display:none}
-
-  footer{margin-top:22px; color:var(--muted); font-size:.95rem; text-align:center}
-
-  /* Responsive */
-  @media (max-width:1000px){ .controls{grid-template-columns:1fr 1fr} }
-  @media (max-width:640px){
-    .controls{grid-template-columns:1fr}
-    .wsQ{font-size:1.35rem}
-  }
-
-  /* Print */
-  @media print{
-    #backToGame, #makeSheet, #printSheet, #revealAll, #hideAll, .controls, .score, #game, footer { display:none !important; }
-    body{ background:white; color:black; }
-    .sheet{ box-shadow:none; }
-    table{ font-size:1rem; }
-    .wsQ{ font-size:1.35rem; }
-  }
+:root{
+  --bg:#f5f6f8;--panel:#fff;--text:#202124;--muted:#666b73;--border:#d9dde3;
+  --accent:#1976d2;--accent-soft:#e8f1fb;--good:#247a3b;--bad:#b3261e;--focus:#f5b400;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.45}
+.app{max-width:900px;margin:0 auto;padding:18px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h1{margin:0;font-size:clamp(28px,5vw,36px)}
+.mode-buttons,.toolbar,.difficulty,.ws-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.toolbar{justify-content:space-between;margin-bottom:14px}
+button,select,input{font:inherit}
+button,select{border:1px solid var(--border);border-radius:10px;background:var(--panel);color:var(--text);padding:9px 13px}
+button{cursor:pointer;font-weight:650}
+button:hover{border-color:var(--accent)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+button[aria-pressed="true"],button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px}
+.practice{display:grid;gap:15px}
+.rule{font-size:clamp(24px,5vw,33px);font-weight:800;text-align:center;padding:16px;background:var(--accent-soft);border-radius:13px}
+.prompt{text-align:center;font-size:18px}
+.indices{text-align:center;color:var(--muted);font-size:14px}
+.inputs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.input-box{display:grid;gap:5px}
+.input-box label{text-align:center;font-weight:700}
+input.term{width:100%;font-size:21px;text-align:center;padding:10px 11px;border:1px solid var(--border);border-radius:9px;background:var(--panel);color:var(--text)}
+.actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.feedback{min-height:28px;text-align:center;font-size:18px;font-weight:700}
+.feedback.correct{color:var(--good)} .feedback.incorrect{color:var(--bad)}
+.steps{background:var(--accent-soft);border:1px solid var(--border);border-radius:11px;padding:11px 13px}
+.stats{display:flex;justify-content:center;gap:20px;color:var(--muted);font-size:15px}
+.worksheet{display:none}
+.ws-controls{margin-bottom:14px}
+.ws-list{display:grid;gap:12px}
+.ws-item{border:1px solid var(--border);border-radius:11px;padding:11px 12px;break-inside:avoid}
+.ws-q{font-size:17px;font-weight:650}
+.ws-answer{display:none;margin-top:7px;color:var(--good);font-weight:700}
+.ws-reveal{margin-top:7px;padding:6px 10px;font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:14px;margin-top:18px}
+@media(max-width:620px){.app{padding:13px}.panel{padding:14px}.inputs{grid-template-columns:1fr}.actions{align-items:stretch}.actions button{width:100%}}
+@media print{
+  header,.toolbar,footer,.ws-controls,.ws-reveal{display:none!important}
+  body{background:#fff;color:#000}.app{max-width:none;padding:0}.panel{border:0;padding:0;background:#fff}
+  .worksheet{display:block!important}.ws-answer{display:none!important}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="app">
+<header>
   <h1>Calculate Terms in a Sequence</h1>
-  <p class="subtitle">Compute the first three terms from the sequence rule.</p>
+  <div class="mode-buttons" role="group" aria-label="Mode">
+    <button id="practiceBtn" aria-pressed="true">Practice</button>
+    <button id="worksheetBtn" aria-pressed="false">Worksheet</button>
+  </div>
+</header>
 
-  <!-- Controls -->
-  <div class="card controls" role="region" aria-label="Controls">
-    <div class="group" role="group" aria-label="Difficulty">
-      <div class="label">Difficulty</div>
-      <div class="seg">
-        <button class="diff" data-diff="easy" aria-pressed="true">🟢 Easy</button>
-        <button class="diff" data-diff="medium" aria-pressed="false">🟡 Medium</button>
-        <button class="diff" data-diff="hard" aria-pressed="false">🔴 Hard</button>
-        <button class="diff" data-diff="random" aria-pressed="false">🎲 Random</button>
-      </div>
-    </div>
+<div class="toolbar">
+  <div class="difficulty" id="difficulty" role="group" aria-label="Difficulty">
+    <button data-diff="foundation" aria-pressed="true">Foundation</button>
+    <button data-diff="core" aria-pressed="false">Core</button>
+    <button data-diff="challenge" aria-pressed="false">Challenge</button>
+  </div>
+</div>
 
-    <div class="group">
-      <div class="label">Timer</div>
-      <div class="toggle">
-        <label for="timerOn">On</label>
-        <input id="timerOn" type="checkbox" />
-        <select id="timerSecs" aria-label="Timer seconds">
-          <option value="30">30s</option>
-          <option value="60" selected>60s</option>
-          <option value="90">90s</option>
-          <option value="120">120s</option>
-        </select>
-        <span id="timeLeft" aria-live="polite" class="live" style="margin-left:8px;"></span>
-      </div>
-    </div>
+<section id="practice" class="panel practice">
+  <div id="rule" class="rule" aria-live="polite"></div>
+  <div id="prompt" class="prompt"></div>
+  <div id="indices" class="indices"></div>
 
-    <div class="group">
-      <div class="label">Sound</div>
-      <div class="toggle">
-        <label for="soundOn">On</label>
-        <input id="soundOn" type="checkbox" checked />
-      </div>
-    </div>
-
-    <div class="group">
-      <div class="label">Worksheet</div>
-      <div class="seg" role="group" aria-label="Worksheet size">
-        <button class="sheet-size" data-n="5" aria-pressed="false">5</button>
-        <button class="sheet-size" data-n="10" aria-pressed="false">10</button>
-        <button class="sheet-size" data-n="15" aria-pressed="false">15</button>
-      </div>
-      <button id="makeSheet" class="btn ghost">Create Worksheet</button>
-    </div>
+  <div class="inputs">
+    <div class="input-box"><label id="lab1" for="ans1"></label><input id="ans1" class="term" inputmode="numeric" autocomplete="off"></div>
+    <div class="input-box"><label id="lab2" for="ans2"></label><input id="ans2" class="term" inputmode="numeric" autocomplete="off"></div>
+    <div class="input-box"><label id="lab3" for="ans3"></label><input id="ans3" class="term" inputmode="numeric" autocomplete="off"></div>
   </div>
 
-  <!-- Game -->
-  <div id="game" class="card mt2" role="region" aria-label="Game">
-    <div class="flex-between">
-      <div class="score">Score: <span id="score">0</span> | Attempts: <span id="attempts">0</span> | Streak: <span id="streak">0</span></div>
-      <button id="summaryBtn" class="btn secondary">Session Summary</button>
-    </div>
-
-    <div class="stack mt">
-      <!-- Sentence-style prompt -->
-      <div class="promptLine">
-        <span class="promptRule" id="promptRule">A sequence follows the rule 2n + 4.</span>
-        <br />
-        <span id="promptAsk">Find the first three terms.</span>
-        <div class="indices" id="promptIndices">Use n = 1, 2, 3.</div>
-      </div>
-
-      <div class="inputs" aria-label="Your answers">
-        <label class="col">
-          <span id="lab1">n = 1</span>
-          <input id="ans1" class="term" inputmode="numeric" autocomplete="off" />
-        </label>
-        <label class="col">
-          <span id="lab2">n = 2</span>
-          <input id="ans2" class="term" inputmode="numeric" autocomplete="off" />
-        </label>
-        <label class="col">
-          <span id="lab3">n = 3</span>
-          <input id="ans3" class="term" inputmode="numeric" autocomplete="off" />
-        </label>
-      </div>
-
-      <div class="row">
-        <button id="submitBtn" class="btn">Submit</button>
-        <button id="nextBtn" class="btn secondary">Next</button>
-        <button id="clearBtn" class="btn ghost">Clear (Esc)</button>
-        <button id="showStepsBtn" class="btn ghost" disabled>Show Steps</button>
-      </div>
-
-      <div id="feedback" class="feedback" aria-live="polite"></div>
-      <div id="steps" class="card hide" style="background:#0d142b"></div>
-    </div>
+  <div class="actions">
+    <button id="check" class="primary">Check</button>
+    <button id="next" hidden>Next</button>
+    <button id="clear">Clear</button>
   </div>
 
-  <!-- Worksheet -->
-  <div id="worksheetView" class="sheet mt2 hide" role="region" aria-label="Worksheet view">
-    <div class="flex-between">
-      <div>
-        <h2>Worksheet — Calculate Terms</h2>
-        <div class="small">Instruction: Calculate the first three terms for each rule. Use the stated values of n.</div>
-        <div class="small" id="sheetMeta"></div>
-      </div>
-      <div class="row">
-        <button id="revealAll" class="btn">Reveal All</button>
-        <button id="hideAll" class="btn secondary">Hide All</button>
-        <button id="printSheet" class="btn secondary">Print</button>
-        <button id="backToGame" class="btn">Back to Game</button>
-      </div>
-    </div>
-    <div id="sheetTableWrap" class="mt"></div>
-  </div>
+  <div id="feedback" class="feedback" aria-live="polite"></div>
+  <button id="showSteps" hidden style="justify-self:center">Show steps</button>
+  <div id="steps" class="steps" hidden></div>
 
-  <footer>Created by Mr. McLean Math.</footer>
+  <div class="stats">
+    <span>Correct: <strong id="correctCount">0</strong></span>
+    <span>Incorrect: <strong id="incorrectCount">0</strong></span>
+  </div>
+</section>
+
+<section id="worksheet" class="panel worksheet">
+  <div class="ws-controls">
+    <label for="wsCount">Questions:</label>
+    <select id="wsCount">
+      <option value="5">5</option><option value="10" selected>10</option><option value="15">15</option>
+    </select>
+    <button id="generateWs">Generate</button>
+    <button id="revealAll">Reveal all</button>
+    <button id="hideAll">Hide all</button>
+    <button id="printWs">Print</button>
+  </div>
+  <div id="wsList" class="ws-list"></div>
+</section>
+
+<footer>Created by Mr. McLean Math</footer>
 </div>
 
 <script>
-(() => {
-  // ============ Seeded RNG (Mulberry32) =============
-  const url = new URL(location.href);
-  const seedParam = url.searchParams.get('seed');
-  let rand;
-  function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a>>>15, 1 | a); t = t + Math.imul(t ^ t>>>7, 61 | t) ^ t; return ((t ^ t>>>14) >>> 0) / 4294967296; } }
-  function strHash(s){ let h=1779033703^s.length; for(let i=0;i<s.length;i++){ h = Math.imul(h ^ s.charCodeAt(i), 3432918353); h = h<<13 | h>>>19; } return (h>>>0); }
-  function reseed() {
-    if(seedParam){ rand = mulberry32(strHash(seedParam)); }
-    else{
-      if(window.crypto && crypto.getRandomValues){
-        const buf = new Uint32Array(1); crypto.getRandomValues(buf);
-        rand = mulberry32(buf[0] || 123456789);
-      }else{
-        rand = mulberry32(Math.floor(Math.random()*2**32));
-      }
+const $=s=>document.querySelector(s);
+const $$=s=>Array.from(document.querySelectorAll(s));
+const state={mode:'practice',difficulty:'foundation',current:null,evaluated:false,correct:0,incorrect:0};
+
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function choice(a){return a[rnd(0,a.length-1)]}
+function rangeExcluding(lo,hi,ex){const a=[];for(let i=lo;i<=hi;i++)if(!ex.includes(i))a.push(i);return a}
+
+function parseWhole(raw){
+  const s=String(raw??'').trim().replace(/\s+/g,'');
+  if(!s||!/^[+\-]?\d+$/.test(s))return null;
+  const n=Number(s);return Number.isSafeInteger(n)?n:null;
+}
+function formatNumber(n){
+  let s=String(Math.trunc(n)),neg=s.startsWith('-');
+  if(neg)s=s.slice(1);
+  s=s.replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+  return (neg?'-':'')+s;
+}
+
+function pickStartIndex(diff){
+  if(diff==='foundation')return 1;
+  if(diff==='core')return choice([2,2,2,1,3]);
+  return rnd(3,10);
+}
+
+function genFoundation(){
+  return {form:'an+b',a:choice([1,2,3,4,5]),b:choice([0,1,2,3,4,5,10])};
+}
+function genCore(){
+  const form=choice(['an+b','a(n+c)+b']);
+  if(form==='an+b'){
+    return {form,a:choice([-9,-8,-7,-6,-5,-4,-3,-2,2,3,4,5,6,7,8,9]),b:rnd(-20,20)};
+  }
+  return {form,a:choice([-9,-8,-7,-6,-5,-4,-3,-2,2,3,4,5,6,7,8,9]),c:rnd(-5,5),b:rnd(-20,20)};
+}
+function genChallenge(){
+  const form=choice(['a(n+c)+b','an+bn+c']);
+  if(form==='a(n+c)+b'){
+    return {form,a:choice(rangeExcluding(-20,20,[0])),c:rnd(-10,10),b:rnd(-20,20)};
+  }
+  return {form,a:choice(rangeExcluding(-20,20,[0])),b:choice(rangeExcluding(-20,20,[0])),c:rnd(-20,20)};
+}
+function buildRule(diff){
+  return diff==='foundation'?genFoundation():diff==='core'?genCore():genChallenge();
+}
+function evalRule(r,n){
+  if(r.form==='an+b')return r.a*n+r.b;
+  if(r.form==='a(n+c)+b')return r.a*(n+(r.c||0))+r.b;
+  return (r.a+r.b)*n+(r.c||0);
+}
+function signed(v){return v>=0?`+ ${v}`:`- ${Math.abs(v)}`}
+function ruleText(r){
+  if(r.form==='an+b')return `${r.a}n ${signed(r.b)}`;
+  if(r.form==='a(n+c)+b')return `${r.a}(n ${signed(r.c||0)}) ${signed(r.b)}`;
+  return `${r.a}n ${signed(r.b)}n ${signed(r.c||0)}`;
+}
+
+function generate(diff=state.difficulty){
+  const start=pickStartIndex(diff),indices=[start,start+1,start+2];
+  for(let tries=0;tries<200;tries++){
+    const r=buildRule(diff),vals=indices.map(n=>evalRule(r,n));
+    const maxAbs=Math.max(...vals.map(Math.abs));
+    const bound=diff==='foundation'?50:diff==='core'?200:1000;
+    if(maxAbs<=bound && !(vals[0]===vals[1]&&vals[1]===vals[2])){
+      return {diff,rule:r,indices,answers:vals,ruleText:ruleText(r)};
     }
   }
-  reseed();
+  const r={form:'an+b',a:2,b:4},vals=indices.map(n=>evalRule(r,n));
+  return {diff,rule:r,indices,answers:vals,ruleText:ruleText(r)};
+}
 
-  const rnd = (a,b)=> Math.floor(rand()*(b-a+1))+a;
-  const choice = arr => arr[rnd(0,arr.length-1)];
+function stepsHtml(q){
+  return q.indices.map((n,i)=>{
+    const r=q.rule,a=q.answers[i];
+    if(r.form==='an+b')return `For n = ${n}: ${r.a} × ${n} ${signed(r.b)} = <strong>${formatNumber(a)}</strong>`;
+    if(r.form==='a(n+c)+b')return `For n = ${n}: ${r.a} × (${n} ${signed(r.c||0)}) ${signed(r.b)} = <strong>${formatNumber(a)}</strong>`;
+    return `For n = ${n}: ${r.a} × ${n} ${signed(r.b)} × ${n} ${signed(r.c||0)} = <strong>${formatNumber(a)}</strong>`;
+  }).join('<br>');
+}
 
-  // ============ Number helpers ============
-  function formatNumber(n){
-    const neg = n < 0 ? "-" : "";
-    let s = String(Math.trunc(Math.abs(n)));
-    s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-    return neg + s;
+function newQuestion(){
+  state.current=generate();state.evaluated=false;
+  $('#rule').textContent=`Rule: ${state.current.ruleText}`;
+  $('#prompt').textContent='Calculate the terms for the given values of n.';
+  $('#indices').textContent=`Use n = ${state.current.indices.join(', ')}.`;
+  ['ans1','ans2','ans3'].forEach((id,i)=>{$('#'+id).value='';$('#'+id).disabled=false;$('#lab'+(i+1)).textContent=`n = ${state.current.indices[i]}`});
+  $('#check').disabled=false;$('#next').hidden=true;$('#clear').disabled=false;
+  $('#feedback').textContent='';$('#feedback').className='feedback';
+  $('#showSteps').hidden=true;$('#steps').hidden=true;$('#steps').innerHTML='';
+  $('#ans1').focus();
+}
+
+function checkAnswer(){
+  if(state.evaluated)return;
+  const vals=['ans1','ans2','ans3'].map(id=>parseWhole($('#'+id).value));
+  if(vals.some(v=>v===null)){
+    $('#feedback').textContent='Enter three whole numbers first.';
+    $('#feedback').className='feedback incorrect';
+    return;
   }
-  function parseAnswer(v){
-    if(typeof v !== 'string') return NaN;
-    const s = v.trim().replace(/\s+/g,'').replace(',','.');
-    if(s==='') return NaN;
-    const x = Number(s);
-    if(!Number.isFinite(x)) return NaN;
-    if(Math.abs(x - Math.round(x)) > 1e-9) return NaN;
-    return Math.round(x);
+
+  state.evaluated=true;
+  ['ans1','ans2','ans3'].forEach(id=>$('#'+id).disabled=true);
+  $('#check').disabled=true;$('#next').hidden=false;$('#clear').disabled=true;
+
+  const ok=vals.every((v,i)=>v===state.current.answers[i]);
+  if(ok){
+    state.correct++;
+    $('#feedback').textContent='Correct!';
+    $('#feedback').className='feedback correct';
+  }else{
+    state.incorrect++;
+    $('#feedback').textContent=`Incorrect. Correct answers: ${state.current.answers.map(formatNumber).join(', ')}`;
+    $('#feedback').className='feedback incorrect';
+    $('#showSteps').hidden=false;
   }
+  $('#correctCount').textContent=state.correct;$('#incorrectCount').textContent=state.incorrect;
+}
 
-  // ============ Sound ============
-  let audioCtx = null;
-  function beep(freq=660, dur=0.12){
-    if(!qs('#soundOn').checked) return;
-    try{
-      audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
-      const o = audioCtx.createOscillator();
-      const g = audioCtx.createGain();
-      o.type = 'sine'; o.frequency.value = freq;
-      g.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.25, audioCtx.currentTime + 0.01);
-      o.connect(g); g.connect(audioCtx.destination);
-      o.start();
-      setTimeout(()=>{ g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.01); o.stop(audioCtx.currentTime+0.02); }, dur*1000);
-    }catch(e){}
-  }
-  const goodBeep = ()=> beep(740,0.12);
-  const badBeep  = ()=> beep(280,0.15);
+$('#check').addEventListener('click',checkAnswer);
+$('#next').addEventListener('click',newQuestion);
+$('#clear').addEventListener('click',()=>{if(!state.evaluated){['ans1','ans2','ans3'].forEach(id=>$('#'+id).value='');$('#ans1').focus()}});
+$('#showSteps').addEventListener('click',()=>{$('#steps').innerHTML=stepsHtml(state.current);$('#steps').hidden=false;$('#showSteps').hidden=true});
 
-  // ============ DOM ============
-  const qs = sel => document.querySelector(sel);
-  const qsa = sel => Array.from(document.querySelectorAll(sel));
+['ans1','ans2','ans3'].forEach((id,idx)=>{
+  $('#'+id).addEventListener('keydown',e=>{
+    if(e.key==='Enter'){e.preventDefault();state.evaluated?newQuestion():checkAnswer()}
+    else if(e.key==='Escape'&&!state.evaluated){['ans1','ans2','ans3'].forEach(x=>$('#'+x).value='');$('#ans1').focus()}
+    else if(e.key==='ArrowRight'&&idx<2)$('#ans'+(idx+2)).focus();
+    else if(e.key==='ArrowLeft'&&idx>0)$('#ans'+idx).focus();
+  });
+});
 
-  // Prompt elements
-  const promptRule = qs('#promptRule');
-  const promptAsk = qs('#promptAsk');
-  const promptIndices = qs('#promptIndices');
+$('#difficulty').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-diff]');if(!b)return;
+  state.difficulty=b.dataset.diff;
+  $$('#difficulty button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  if(state.mode==='practice')newQuestion();
+});
 
-  // Labels & inputs
-  const labs = [qs('#lab1'), qs('#lab2'), qs('#lab3')];
-  const ins  = [qs('#ans1'), qs('#ans2'), qs('#ans3')];
+function setMode(mode){
+  state.mode=mode;const p=mode==='practice';
+  $('#practice').style.display=p?'grid':'none';
+  $('#worksheet').style.display=p?'none':'block';
+  $('#practiceBtn').setAttribute('aria-pressed',String(p));
+  $('#worksheetBtn').setAttribute('aria-pressed',String(!p));
+  if(p)newQuestion();else if(!$('#wsList').children.length)renderWorksheet();
+}
+$('#practiceBtn').addEventListener('click',()=>setMode('practice'));
+$('#worksheetBtn').addEventListener('click',()=>setMode('worksheet'));
 
-  const submitBtn = qs('#submitBtn');
-  const nextBtn = qs('#nextBtn');
-  const clearBtn = qs('#clearBtn');
-  const showStepsBtn = qs('#showStepsBtn');
-
-  const feedbackDiv = qs('#feedback');
-  const stepsDiv = qs('#steps');
-
-  const timeLeft = qs('#timeLeft');
-
-  const scoreEl = qs('#score');
-  const attemptsEl = qs('#attempts');
-  const streakEl = qs('#streak');
-
-  // Worksheet
-  const sheetMeta = qs('#sheetMeta');
-  const sheetWrap = qs('#sheetTableWrap');
-
-  // ============ State ============
-  let currentQ = null;
-  let score = 0, attempts = 0, streak = 0, bestStreak = 0;
-  let readyForNext = false;
-  let timerId = null;
-  let remaining = 0;
-
-  const wrongLog = []; // {ruleText, indices, answers:[a,b,c], given:[...]}
-
-  // ============ Difficulty UI ============
-  qsa('.diff').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      qsa('.diff').forEach(b=>b.setAttribute('aria-pressed','false'));
-      btn.setAttribute('aria-pressed','true');
-      newRound();
+function renderWorksheet(){
+  const list=$('#wsList');list.innerHTML='';
+  const count=Number($('#wsCount').value)||10;
+  for(let i=1;i<=count;i++){
+    const q=generate();
+    const item=document.createElement('div');item.className='ws-item';
+    item.innerHTML=`<div class="ws-q"><strong>${i}.</strong> Rule: ${q.ruleText}. Calculate the terms for n = ${q.indices.join(', ')}.</div>
+      <div style="margin-top:7px">Answers: ______________________________</div>
+      <button class="ws-reveal" aria-expanded="false">Reveal</button>
+      <div class="ws-answer">Answers: ${q.answers.map(formatNumber).join(', ')}</div>`;
+    const b=item.querySelector('.ws-reveal'),a=item.querySelector('.ws-answer');
+    b.addEventListener('click',()=>{
+      const showing=a.style.display==='block';
+      a.style.display=showing?'none':'block';b.textContent=showing?'Reveal':'Hide';
+      b.setAttribute('aria-expanded',String(!showing));
     });
-  });
-  function getDiff(){
-    const b = qsa('.diff').find(x=>x.getAttribute('aria-pressed')==='true');
-    return b ? b.dataset.diff : 'easy';
+    list.appendChild(item);
   }
+}
+$('#generateWs').addEventListener('click',renderWorksheet);
+$('#revealAll').addEventListener('click',()=>{$$('#wsList .ws-answer').forEach(a=>a.style.display='block');$$('#wsList .ws-reveal').forEach(b=>{b.textContent='Hide';b.setAttribute('aria-expanded','true')})});
+$('#hideAll').addEventListener('click',()=>{$$('#wsList .ws-answer').forEach(a=>a.style.display='none');$$('#wsList .ws-reveal').forEach(b=>{b.textContent='Reveal';b.setAttribute('aria-expanded','false')})});
+$('#printWs').addEventListener('click',()=>window.print());
 
-  // ============ Timer ============
-  function clearTimer(){
-    if(timerId){ clearInterval(timerId); timerId = null; }
-    timeLeft.textContent = '';
-  }
-  function startTimer(){
-    clearTimer();
-    if(!qs('#timerOn').checked){ return; }
-    remaining = parseInt(qs('#timerSecs').value,10) || 60;
-    timeLeft.textContent = remaining+'s';
-    timerId = setInterval(()=>{
-      remaining--;
-      timeLeft.textContent = remaining+'s';
-      if(remaining<=0){
-        clearTimer();
-        handleTimeout();
-      }
-    },1000);
-  }
-  qs('#timerOn').addEventListener('change', ()=>{ if(currentQ) startTimer(); else newRound(); });
-  qs('#timerSecs').addEventListener('change', ()=>{ if(qs('#timerOn').checked) startTimer(); });
-
-  // ============ Generators ============
-
-  function pickStartIndex(diff){
-    if(diff==='easy') return 1;
-    if(diff==='medium') return choice([2,2,2,1,3]);
-    return rnd(3,10);
-  }
-
-  function genLinearEasy(){
-    const a = choice([1,2,3,4,5]);
-    const b = choice([0,1,2,3,4,5,10]);
-    return {type:'linear', a, b, form:'an+b'};
-  }
-  function genLinearMedium(){
-    const forms = ['an+b','a(n+c)+b'];
-    const form = choice(forms);
-    if(form==='an+b'){
-      const a = choice([ -9,-8,-7,-6,-5,-4,-3,-2, 2,3,4,5,6,7,8,9 ]);
-      const b = rnd(-20,20);
-      return {type:'linear', a, b, form};
-    }else{
-      const a = choice([ -9,-8,-7,-6,-5,-4,-3,-2, 2,3,4,5,6,7,8,9 ]);
-      const c = rnd(-5,5);
-      const b = rnd(-20,20);
-      return {type:'linear', a, b, c, form};
+function runDevTests(){
+  const fails=[];const assert=(n,c)=>{if(!c)fails.push(n)};
+  for(let i=0;i<30000;i++){
+    for(const d of ['foundation','core','challenge']){
+      const q=generate(d);
+      assert(d+' integer answers',q.answers.every(Number.isInteger));
+      assert(d+' consecutive indices',q.indices[1]===q.indices[0]+1&&q.indices[2]===q.indices[1]+1);
+      if(d==='foundation')assert('foundation starts 1',q.indices[0]===1);
+      if(d==='challenge')assert('challenge starts 3-10',q.indices[0]>=3&&q.indices[0]<=10);
     }
   }
-  function genLinearHard(){
-    const forms = ['a(n+c)+b','an+bn+c'];
-    const form = choice(forms);
-    if(form==='a(n+c)+b'){
-      const a = choice(rangeExcluding(-20,20,[0]));
-      const c = rnd(-10,10);
-      const b = rnd(-20,20);
-      return {type:'linear', a, b, c, form};
-    }else{
-      let a = choice(rangeExcluding(-20,20,[0]));
-      let b = choice(rangeExcluding(-20,20,[0]));
-      const c = rnd(-20,20);
-      return {type:'linear', a, b, c, form};
-    }
-  }
-  function rangeExcluding(lo,hi,ex){
-    const arr=[]; for(let i=lo;i<=hi;i++) if(!ex.includes(i)) arr.push(i); return arr;
-  }
-
-  function buildRule(diff){
-    let d = diff;
-    if(d==='random'){ d = choice(['easy','medium','hard']); }
-    if(d==='easy') return genLinearEasy();
-    if(d==='medium') return genLinearMedium();
-    return genLinearHard();
-  }
-
-  function evalLinear(rule, n){
-    if(rule.form==='an+b'){
-      return rule.a*n + rule.b;
-    }else if(rule.form==='a(n+c)+b'){
-      return rule.a*(n + (rule.c||0)) + rule.b;
-    }else if(rule.form==='an+bn+c'){
-      return (rule.a+rule.b)*n + (rule.c||0);
-    }
-    return NaN;
-  }
-
-  function ruleToText(rule){
-    // Keep expression look (no f(n)=), for example: "2n + 4" or "3(n + 2) + 5" or "2n + 3n + 4"
-    if(rule.form==='an+b'){
-      return `${rule.a}n ${rule.b>=0?'+':''}${rule.b}`;
-    }else if(rule.form==='a(n+c)+b'){
-      const c = rule.c||0;
-      return `${rule.a}(n ${c>=0?'+':''}${c}) ${rule.b>=0?'+':''}${rule.b}`;
-    }else{
-      const a=rule.a, b=rule.b, c=rule.c||0;
-      return `${a}n ${b>=0?'+':''}${b}n ${c>=0?'+':''}${c}`;
-    }
-  }
-
-  function genRound(){
-    const diff = getDiff();
-    const start = pickStartIndex(diff);
-    const indices = [start, start+1, start+2];
-    let rule;
-    for(let tries=0; tries<100; tries++){
-      const r = buildRule(diff);
-      const vals = indices.map(n=> evalLinear(r,n));
-      const maxAbs = Math.max(...vals.map(v=>Math.abs(v)));
-      const bounds = diff==='easy' ? 50 : diff==='medium' ? 200 : 1000;
-      const notAllEqual = !(vals[0]===vals[1] && vals[1]===vals[2]);
-      if(maxAbs <= bounds && notAllEqual){ rule = r; break; }
-    }
-    const vals = indices.map(n=> evalLinear(rule,n));
-    return {
-      diff,
-      rule,
-      indices,
-      answers: vals,
-      ruleText: ruleToText(rule)
-    };
-  }
-
-  // ============ Rendering & Flow ============
-  function setLabels(indices){
-    labs[0].textContent = `n = ${indices[0]}`;
-    labs[1].textContent = `n = ${indices[1]}`;
-    labs[2].textContent = `n = ${indices[2]}`;
-    promptIndices.textContent = `Use n = ${indices[0]}, ${indices[1]}, ${indices[2]}.`;
-  }
-  function clearInputs(){
-    ins.forEach(i=> i.value='');
-    ins[0].focus();
-  }
-  function showFeedback(html, cls){
-    feedbackDiv.innerHTML = `<span class="${cls||''}">${html}</span>`;
-  }
-  function hideSteps(){ stepsDiv.classList.add('hide'); stepsDiv.innerHTML=''; }
-  function showSteps(q){
-    const [n1,n2,n3] = q.indices;
-    const [a1,a2,a3] = q.answers;
-    const r = q.rule;
-    const renderEval = (n,a)=>{
-      if(r.form==='an+b'){
-        return `For n = ${n}: ${r.a}·${n} ${r.b>=0?'+':''}${r.b} = <strong>${formatNumber(a)}</strong>`;
-      }else if(r.form==='a(n+c)+b'){
-        const c = r.c||0;
-        return `For n = ${n}: ${r.a}·(${n} ${c>=0?'+':''}${c}) ${r.b>=0?'+':''}${r.b} = <strong>${formatNumber(a)}</strong>`;
-      }else{
-        return `For n = ${n}: ${r.a}·${n} ${r.b>=0?'+':''}${r.b}·${n} ${r.c>=0?'+':''}${r.c||0} = <strong>${formatNumber(a)}</strong>`;
-      }
-    };
-    stepsDiv.innerHTML = `
-      <div><strong>Working:</strong></div>
-      <div>${renderEval(n1,a1)}</div>
-      <div>${renderEval(n2,a2)}</div>
-      <div>${renderEval(n3,a3)}</div>
-    `;
-    stepsDiv.classList.remove('hide');
-  }
-
-  function newRound(){
-    currentQ = genRound();
-    // Sentence-style prompt (Option C)
-    promptRule.textContent = `A sequence follows the rule ${currentQ.ruleText}.`;
-    promptAsk.textContent = `Find the first three terms.`;
-    setLabels(currentQ.indices);
-    clearInputs();
-    showFeedback('', '');
-    hideSteps();
-    readyForNext = false;
-    showStepsBtn.disabled = true;
-    startTimer();
-  }
-
-  function recordWrong(given){
-    wrongLog.push({
-      ruleText: currentQ.ruleText,
-      indices: currentQ.indices.slice(),
-      answers: currentQ.answers.slice(),
-      given: given.slice()
-    });
-  }
-
-  function updateScore(correct){
-    attempts++;
-    attemptsEl.textContent = attempts;
-    if(correct){
-      score += 10;
-      streak += 1;
-      if(streak>0 && streak%5===0) score += 5;
-      bestStreak = Math.max(bestStreak, streak);
-    }else{
-      streak = 0;
-    }
-    scoreEl.textContent = score;
-    streakEl.textContent = streak;
-  }
-
-  function submit(){
-    if(!currentQ) return;
-    if(readyForNext){ newRound(); return; }
-
-    const vals = ins.map(i=> parseAnswer(i.value));
-    if(vals.some(v=> !Number.isFinite(v))){
-      showFeedback('Please enter three whole numbers (integers).', 'warnTxt');
-      badBeep();
-      return;
-    }
-    const correct = vals.every((v,i)=> v===currentQ.answers[i]);
-
-    clearTimer();
-
-    updateScore(correct);
-
-    if(correct){
-      showFeedback('Correct!', 'ok');
-      showSteps(currentQ);
-      goodBeep();
-      readyForNext = true;
-      ins.forEach(x=> x.blur());
-    }else{
-      const ans = currentQ.answers.map(formatNumber).join(', ');
-      showFeedback(`✖ Not quite. Correct answers: <strong>${ans}</strong>.`, 'no');
-      showStepsBtn.disabled = false;
-      badBeep();
-      recordWrong(vals);
-    }
-  }
-
-  function handleTimeout(){
-    showFeedback('⏲️ Time’s up. That counts as a miss.', 'no');
-    showStepsBtn.disabled = false;
-    badBeep();
-    updateScore(false);
-  }
-
-  // Buttons
-  qs('#submitBtn').addEventListener('click', submit);
-  qs('#nextBtn').addEventListener('click', ()=> newRound());
-  qs('#clearBtn').addEventListener('click', ()=>{
-    hideSteps(); showFeedback('', ''); clearInputs();
-  });
-  qs('#showStepsBtn').addEventListener('click', ()=> { if(currentQ) showSteps(currentQ); });
-
-  // Keyboard
-  ins.forEach((el,idx)=>{
-    el.addEventListener('keydown', e=>{
-      if(e.key==='Enter'){
-        e.preventDefault();
-        if(readyForNext) newRound(); else submit();
-      }else if(e.key==='Escape'){
-        e.preventDefault();
-        hideSteps(); showFeedback('', ''); clearInputs();
-      }else if(e.key==='ArrowRight' && idx<2){
-        ins[idx+1].focus();
-      }else if(e.key==='ArrowLeft' && idx>0){
-        ins[idx-1].focus();
-      }
-    });
-  });
-
-  // ============ Session Summary ============
-  qs('#summaryBtn').addEventListener('click', ()=>{
-    const total = attempts;
-    const baseCorrect = Math.floor(score/10); // base points only (bonuses ignored)
-    const accuracy = total? Math.round((baseCorrect/total)*100) : 0;
-    const list = wrongLog.map((w,i)=>{
-      const idxs = w.indices.join(', ');
-      const ans = w.answers.map(formatNumber).join(', ');
-      const giv = w.given.map(v=> Number.isFinite(v)? formatNumber(v): '—').join(', ');
-      return `<li><strong>${i+1}.</strong> Rule: ${w.ruleText}; n = ${idxs}<br/><span class="small">Correct: ${ans} • Yours: ${giv}</span></li>`;
-    }).join('');
-    const html = `
-      <div class="card mt" style="background:#0d142b">
-        <div><strong>Summary</strong></div>
-        <div>Total rounds: ${total}</div>
-        <div>Correct (base): ${baseCorrect}</div>
-        <div>Accuracy: ${accuracy}%</div>
-        <div>Score: ${score}</div>
-        <div>Best streak: ${bestStreak}</div>
-        <div class="badlist mt"><details><summary>Incorrect rounds (${wrongLog.length})</summary><ul>${list||'<li>None</li>'}</ul></details></div>
-      </div>`;
-    feedbackDiv.innerHTML = html;
-  });
-
-  // ============ Worksheet Mode ============
-  qsa('.sheet-size').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      qsa('.sheet-size').forEach(b=>b.setAttribute('aria-pressed','false'));
-      btn.setAttribute('aria-pressed','true');
-    });
-  });
-  function getSheetSize(){
-    const b = qsa('.sheet-size').find(x=>x.getAttribute('aria-pressed')==='true');
-    return b ? parseInt(b.dataset.n,10) : 5;
-  }
-  function snapshotDiff(){ return getDiff(); }
-
-  function buildSheetRow(q, idx){
-    // Sentence-style, book-like phrasing
-    const seqTxt = `${idx+1}) A sequence follows the rule ${q.ruleText}. Use n = ${q.indices[0]}, ${q.indices[1]}, ${q.indices[2]}. What are the first three terms?`;
-    const ansTxt = `${formatNumber(q.answers[0])}, ${formatNumber(q.answers[1])}, ${formatNumber(q.answers[2])}`;
-    return {q: seqTxt, a: ansTxt};
-  }
-
-  function renderWorksheet(n){
-    const diff = snapshotDiff();
-    const rows = [];
-    for(let i=0;i<n;i++){
-      rows.push(buildSheetRow(genRound(), i));
-    }
-
-    const meta = `Difficulty: ${diff.toUpperCase()} • Items: ${n}`.replace('RANDOM','Random');
-    sheetMeta.textContent = meta;
-
-    const tbl = document.createElement('table');
-    const thead = document.createElement('thead');
-    thead.innerHTML = `<tr><th style="width:70%">Question</th><th>Answers</th></tr>`;
-    tbl.appendChild(thead);
-
-    const tbody = document.createElement('tbody');
-    rows.forEach((r)=>{
-      const tr = document.createElement('tr');
-      const td1 = document.createElement('td');
-      td1.className = 'wsQ';
-      td1.textContent = r.q;
-      const td2 = document.createElement('td');
-      td2.className = 'wsA';
-      td2.textContent = ''; // hidden until reveal
-      td2.setAttribute('data-answer', r.a);
-      tr.appendChild(td1); tr.appendChild(td2);
-      tbody.appendChild(tr);
-    });
-    tbl.appendChild(tbody);
-
-    sheetWrap.innerHTML = '';
-    sheetWrap.appendChild(tbl);
-
-    // Toggle views
-    qs('#game').classList.add('hide');
-    qs('#worksheetView').classList.remove('hide');
-    window.scrollTo({top:0, behavior:'smooth'});
-
-    qs('#revealAll').onclick = ()=> {
-      tbody.querySelectorAll('td[data-answer]').forEach(td=> td.textContent = td.getAttribute('data-answer'));
-    };
-    qs('#hideAll').onclick = ()=> {
-      tbody.querySelectorAll('td[data-answer]').forEach(td=> td.textContent = '');
-    };
-  }
-
-  qs('#makeSheet').addEventListener('click', ()=>{
-    const n = getSheetSize();
-    renderWorksheet(n);
-  });
-  qs('#backToGame').addEventListener('click', ()=>{
-    qs('#worksheetView').classList.add('hide');
-    qs('#game').classList.remove('hide');
-    newRound();
-  });
-  qs('#printSheet').addEventListener('click', ()=> window.print());
-
-  // ============ DEV TESTS (?dev=1) ============
-  function devAssert(name, cond){ if(!cond){ console.warn('DEV TEST FAIL:', name); } }
-  function runDevTests(){
-    for(let i=0;i<20;i++){
-      const q = genRound();
-      devAssert('integer terms', q.answers.every(x=> Number.isInteger(x)));
-    }
-    const s1 = genRound(); reseed(); const s2 = genRound();
-    devAssert('seeded deterministic first question', JSON.stringify(s1).includes(s2.ruleText));
-    console.log('DEV TESTS completed (see warnings if any).');
-  }
-  if(url.searchParams.get('dev')==='1'){ runDevTests(); }
-
-  // ============ Kickoff ============
-  newRound();
-
-})();
+  assert('junk rejected',parseWhole('12abc')===null);
+  assert('decimal rejected',parseWhole('12.5')===null);
+  assert('negative accepted',parseWhole('-12')===-12);
+  console.log(fails.length?'DEV TESTS: FAIL':'DEV TESTS: PASS',fails);
+}
+newQuestion();
+if(new URLSearchParams(location.search).get('dev')==='1')runDevTests();
 </script>
 </body>
 </html>
